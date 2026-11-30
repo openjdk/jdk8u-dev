@@ -1418,9 +1418,14 @@ void LIRGenerator::do_UnsafeGetAndSetObject(UnsafeGetAndSetObject* x) {
   LIR_Address* addr;
   if (offset->is_constant()) {
     jlong l = offset->as_jlong();
-    assert((jlong)((jint)l) == l, "offset too large for constant");
-    jint c = (jint)l;
-    addr = new LIR_Address(src.result(), c, type);
+    if ((jlong)((jint)l) == l) {
+      jint c = (jint)l;
+      addr = new LIR_Address(src.result(), c, type);
+    } else {
+      LIR_Opr tmp = new_register(T_LONG);
+      __ move(offset, tmp);
+      addr = new LIR_Address(src.result(), tmp, type);
+    }
   } else {
     addr = new LIR_Address(src.result(), offset, type);
   }
