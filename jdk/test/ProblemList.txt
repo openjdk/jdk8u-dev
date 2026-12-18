@@ -195,6 +195,9 @@ sun/net/www/protocol/http/B6299712.java                          macosx-x64
 # 8166362
 sun/net/www/http/HttpClient/B8025710.java			generic-all
 
+# 8230858
+sun/net/www/protocol/https/HttpsURLConnection/IPIdentities.java generic-all
+
 ############################################################################
 
 # jdk_io
